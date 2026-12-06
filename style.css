@@ -1,0 +1,510 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#3b2a14;user-select:none}
+#bg{position:fixed;inset:0;background:linear-gradient(#7fcdfc,#d9f4ff 60%);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+
+
+.sun{position:absolute;top:7vh;left:4vw;width:90px;height:90px;border-radius:50%;background:#ffd93b;box-shadow:0 0 0 14px #ffe97a77;animation:pulse 4s ease-in-out infinite}
+.sun i{position:absolute;top:32px;width:9px;height:9px;border-radius:50%;background:#000000}.sun i:first-child{left:27px}.sun i:last-child{right:27px}
+.sun::after{content:"";position:absolute;left:28px;top:46px;width:34px;height:18px;border-bottom:4px solid #0e0d0d;border-radius:0 0 34px 42px}
+    @keyframes pulse{50%{transform:scale(1.1)}}
+
+.cloud{position:absolute;width:150px;height:46px;background:#fff;border-radius:46px;animation:drift 120s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:70px;height:70px;top:-30px;left:20px}.cloud::after{width:55px;height:55px;top:-20px;left:75px}
+.c1{top:10vh;left:-200px; animation-delay:-9s;}
+.c2{top:22vh; left:-200px; animation-delay:-30s; transform:scale(.7)}
+.c3{top:5vh; left:-200px; animation-delay:-50s; transform:scale(1.2)}
+.c4{top:17vh; left:-200px; animation-delay:-70s; transform: scale(1.5)}
+    @keyframes drift{to{left:110vw}}
+
+
+.fly{position:absolute;font-size:35px;animation:flutter 14s ease-in-out infinite}
+.f1{top:48vh;left:12vw}
+.f2{top:60vh; left:75vw; animation-delay:-5s}
+.f3{top:25vh; left:55vw; animation-delay:-9s}
+.f4{top:20vh; left:8vw; animation-delay:-10}
+@keyframes flutter{0%,100%{transform:translate(0,0)}25%{transform:translate(60px,-30px)}50%{transform:translate(120px,10px)}75%{transform:translate(50px,30px)}}
+
+
+
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+}
+#hud[hidden]{display:none}
+
+
+.stars{display:flex;gap:2px;background:#fff9;padding:6px 14px;border-radius:999px}
+.st{font-size:clamp(24px,3.4vw,38px);filter:grayscale(1) opacity(.35)}
+.st.on{filter:none;animation:pop .6s}
+
+
+.bar{flex:1;max-width:260px;height:18px;background:#fff9;border-radius:999px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(#7be35a,#3fb83a);border-radius:999px;transition:width .8s}
+
+
+.hbtns{display:flex;gap:8px}
+.hb {
+  width: clamp(48px, 6vw, 62px);
+  height: clamp(48px, 6vw, 62px);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: #ffcf5c;
+  font-size: clamp(22px, 3vw, 30px);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #d69a1f;
+  flex: none;
+}
+.hb.big {
+  width: 80px;
+  height: 80px;
+  font-size: 38px;
+  animation: pulse 2s infinite;
+}
+.hb:active{transform:translateY(3px)}
+
+
+#app{position:fixed;inset:0;z-index:2;padding-top:72px}
+.screen {
+  width: min(1100px, 96vw);
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vh;
+  animation: in 1s ease;
+}
+@keyframes in{from{opacity:0;transform:translateY(60px)}}
+
+
+.row{display:flex;align-items:center;justify-content:center;gap:3vw;flex-wrap:wrap}
+.sign {
+  background: linear-gradient( #a8712f, #fff9);
+  border: 4px solid #7d5222;
+  border-radius: 20px;
+  color: #fff6dc;
+  font-size: clamp(15px, 4vw, 34px);
+  font-weight: 400;
+  padding: .1em 1.1em;
+  text-shadow: 0 3px 0 #6a431a;
+  box-shadow: 0 8px 0 #6a431a55;
+  text-align: center;
+}
+.sign.big {
+  font-size: clamp(15px, 4.4vw, 35px);
+}
+.sign small {
+  display: block;
+  font-weight: 400;
+}
+
+
+.pal {
+  width: clamp(80px, 16vw, 180px);
+  animation: bob 3s ease-in-out infinite;
+}
+.pal:nth-child(2) {
+  animation-delay: -.7s;
+}
+.pal:nth-child(3) {
+  animation-delay: -1.4s;
+}
+.pal:nth-child(4) {
+  animation-delay: -2.1s;
+}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+
+.actor{width:min(34vh,300px);min-width:150px}.actor svg,.pal svg,.node svg{width:100%;height:auto;display:block}
+.breathe{animation:br 5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes br{50%{transform:scale(1.05)}}
+
+                            /* الحركه عند الاجابه الصح */
+.cheer {
+  animation: jump 1.5s 4;
+}
+
+@keyframes jump {
+  40% {
+    transform: translateY(-25px) rotate(-4deg);
+  }
+}
+
+
+   /* التعديل علي اي مربع نص */
+.bubble {
+  position: relative;
+  background: #fff9;
+  border-radius: 30px;
+  padding: .5em 1em;
+  font-size: clamp(15px, 2.8vw, 25px);
+  font-weight: 500;
+  max-width: 460px;
+  text-align: center;
+  box-shadow: 0 6px 0 #0002;
+  line-height: 1.2;
+}
+.bubble .hb{position:absolute;bottom:-26px;left:-14px;width:52px;height:52px}
+
+                                /* الزراير */
+.btn {
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(#ffb43b, #ff8a1f);
+  color: #000000;
+  font: 800 clamp(24px, 4vw, 40px) inherit;
+  font-family: inherit;
+  padding: .4em 1.5em;
+  box-shadow: 0 8px 0 #c4600f;
+  cursor: pointer;
+  text-shadow: 0 2px 0 #0003;
+  transition: transform .15s;
+}
+.btn:hover{transform:scale(1.2)}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 #c4600f}
+.btn.ok{background:linear-gradient(#6fe06a,#34b84a);box-shadow:0 8px 0 #1f8a33}
+.btn.warn{background:linear-gradient(#ff8a80,#e8504f);box-shadow:0 8px 0 #a8302f}
+.btn.small{font-size:clamp(18px,2.4vw,26px)}
+
+                         /* الاختيارات بتاعت الاجابات */
+.opts{display:flex;gap:4vw;justify-content:center;flex-wrap:wrap;margin-top:1vh}
+.opt {
+  width: clamp(100px, 18vw, 150px);
+  background: #fff9;
+  border: 6px solid #fff;
+  border-radius: 30px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 800 clamp(18px, 2.4vw, 26px) inherit;
+  font-family: inherit;
+  color: #3b2a14;
+  box-shadow: 0 8px 0 #0002;
+  cursor: pointer;
+  transition: transform 1.3s;
+}
+
+.opt:hover{transform:scale(1.2)}.opt:active{transform:scale(.95)}
+.opt svg{width:80%;height:auto}.ico{font-size:clamp(54px,9vw,96px);line-height:1.2}
+.opt.good{border-color:#4cd964;background:#eaffea;animation:pop .6s}
+.opt.shake{animation:shake .6s}
+.opt.hint{animation:glow 1s 2;border-color:#ffd93b}
+
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes glow{50%{transform:scale(1.1);box-shadow:0 0 30px 10px #ffe45c}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}}
+
+
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(#fff,#ffb7dc);display:grid;place-items:center;font-size:70px;transition:transform 4s ease-in-out;box-shadow:0 0 30px #ff9ccf}
+.tower{display:flex;flex-direction:column-reverse;gap:4px;min-width:90px}
+.blk{display:block;width:90px;height:40px;border-radius:10px;opacity:0;animation:drop .6s forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}to{opacity:1}}
+.adult{animation:in 1s}
+
+
+.prize{display:flex;gap:30px;align-items:center;font-size:clamp(80px,16vw,160px)}
+.bigstar{animation:spin 2s ease-out}.gift{animation:pop 1s}@keyframes spin{from{transform:rotate(-360deg) scale(0)}}
+
+
+.map{position:relative;width:min(900px,94vw);height:min(62vh,540px)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+
+
+/* === عقد المراحل على الخريطة === */
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(90px, 15vw, 150px);
+  border: 0;
+  background: #fffc;
+  border-radius: 30px;
+  padding: 6px;
+  font: 800 clamp(14px, 1.8vw, 20px) inherit;
+  font-family: inherit;
+  color: #3b2a14;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #0002;
+  transition: transform .2s, filter .3s, opacity .3s;
+}
+.node:hover{transform:translate(-50%,-50%) scale(1.08)}
+.node b {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  background: #ff8a1f;
+  color: #fff;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.node b {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  background: #ff8a1f;
+  color: #fff;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+/* المرحلة المقفولة */
+.node.locked {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: grayscale(100%) brightness(1.2);
+  background: #eee;
+  border: 4px dashed #ccc;
+}
+.node.locked:hover {
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: 0 6px 0 #0002;
+}
+.node.locked .lock-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(30px, 5vw, 50px);
+  animation: pulse-lock 2s ease-in-out infinite;
+}
+@keyframes pulse-lock {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* المرحلة التالية للعب */
+.node.next {
+  animation: pulse-next 2s ease-in-out infinite;
+  box-shadow: 0 0 0 4px #ffd93b, 0 8px 0 #0002;
+}
+@keyframes pulse-next {
+  0%, 100% { box-shadow: 0 0 0 4px #ffd93b, 0 8px 0 #0002; }
+  50% { box-shadow: 0 0 0 8px #ffd93b88, 0 8px 0 #0002; }
+}
+
+/* المرحلة المكتملة */
+.node.done {
+  background: #e8f5e9;
+  border: 4px solid #4cd964;
+}
+.node.done:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.deco{position:absolute;font-size:38px;animation:pop .8s}
+.modal{position:fixed;inset:0;z-index:20;background:#0006;display:grid;place-items:center}.modal[hidden]{display:none}
+.card{background:#fff;border-radius:34px;padding:26px 34px;display:flex;flex-direction:column;gap:18px;align-items:stretch;text-align:center}
+.card .btn{font-size:24px}.card h2{margin:0;font-size:32px}
+@media (max-height:620px){.actor{width:150px}.screen{gap:1vh}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.cloud,.fly,.sun{animation:none!important}}
+
+/* ===== أنماط أدوات الرسم (Sketch Pad) ===== */
+.sketch-container {
+  width: 100%;
+  max-width: 800px;
+  height: 450px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 0 #0002;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sketch-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 16px;
+  background: linear-gradient(#fff, #f5f5f5);
+  border-bottom: 2px solid #eee;
+  flex-wrap: wrap;
+}
+.color-palette {
+  display: flex;
+  gap: 6px;
+}
+.color-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.color-btn:hover { transform: scale(1.2); }
+.color-btn.active { border-color: #3b2a14; transform: scale(1.25); box-shadow: 0 0 0 3px #ffd93b, 0 2px 4px rgba(0,0,0,0.2); }
+.tool-buttons {
+  display: flex;
+  gap: 8px;
+}
+.tool-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 3px solid #fff;
+  background: #fff9;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0002;
+  transition: all 0.2s;
+}
+.tool-btn:hover { transform: scale(1.1); background: #fff3e0; }
+.tool-btn.active { border-color: #ff8a1f; background: #fff3e0; transform: scale(1.1); }
+.brush-size {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #3b2a14;
+}
+.brush-size input[type="range"] {
+  width: 100px;
+  accent-color: #ff8a1f;
+}
+.sketch-canvas {
+  flex: 1;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ===== أنماط حديقة الفراشات ===== */
+.garden-container {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.garden-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.garden-canvas {
+  flex: 1;
+  min-height: 300px;
+}
+
+/* ===== أنماط بناء القلاع ===== */
+.castle-container {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.castle-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.block-palette {
+  display: flex;
+  gap: 6px;
+}
+.block-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.block-btn.active { border-color: #3b2a14; transform: scale(1.2); }
+.block-btn:hover { transform: scale(1.15); }
+.castle-canvas {
+  flex: 1;
+  min-height: 350px;
+}
+
+/* ===== أنماط مسرح المشاعر ===== */
+.theater-container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.theater-toolbar {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.character-select, .emotion-select {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.char-btn, .emotion-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: 3px solid #fff;
+  background: #fff9;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 0 #0002;
+}
+.char-btn:hover, .emotion-btn:hover { transform: scale(1.1); }
+.char-btn.active, .emotion-btn.active { border-color: #ff8a1f; background: #fff3e0; }
+.char-btn span:first-child, .emotion-btn span:first-child { font-size: 28px; }
+.theater-stage {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  background: linear-gradient(180deg, #fff3e0 0%, #ffe0b2 50%, #ffccbc 100%);
+  border-radius: 20px;
+  border: 3px solid #ffb74d;
+  overflow: hidden;
+}
+.theater-actor {
+  position: absolute;
+  transform: translateX(-50%);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+.theater-actor:hover { transform: translateX(-50%) scale(1.2); z-index: 10; }
+.actor-char { font-size: 60px; animation: bounce 2s ease-in-out infinite; }
+.actor-emotion { font-size: 36px; margin-top: -15px; }
+.actor-label { font-size: 12px; color: #3b2a14; white-space: nowrap; margin-top: 4px; background: rgba(255,255,255,0.8); padding: 2px 8px; border-radius: 10px; }
+.theater-actor.acting .actor-char { animation: jump 0.8s ease-in-out 3; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-30px) rotate(-5deg); } }
+.theater-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}

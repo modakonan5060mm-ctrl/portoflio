@@ -508,3 +508,68 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Ari
   justify-content: center;
   flex-wrap: wrap;
 }
+/* ===== شريط المكافآت المفتوحة على الخريطة ===== */
+.reward-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #0002;
+}
+.dock-title {
+  font-weight: 800;
+  font-size: 16px;
+  color: #3b2a14;
+}
+.dock-btn {
+  border: 2px solid #ff8a1f;
+  background: #fff8e1;
+  color: #3b2a14;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: 700 15px inherit;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.dock-btn:hover {
+  transform: scale(1.08);
+  background: #ffe082;
+}
+
+/* ===== حاوية ألعاب الـ 2D ===== */
+.mini2d-wrap {
+  width: min(700px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.mini2d-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 700;
+  box-shadow: 0 4px 0 #0002;
+}
+.mini2d-canvas {
+  width: 100%;
+  max-height: 55vh;
+  aspect-ratio: 640 / 360;
+  border-radius: 22px;
+  border: 5px solid #fff;
+  box-shadow: 0 8px 0 #0002;
+  touch-action: none;
+  cursor: pointer;
+  display: block;
+}
